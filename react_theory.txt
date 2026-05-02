@@ -1,0 +1,50 @@
+-react is a js library developed by meta to build a fast and interactive user interface
+-react is single page application
+why do we use react
+    -problem with js full page reload,complex stu,m manipul,hard to manage large 
+    -updates only required part 
+    -uses only reusable components
+ ex:instagram,facebook when you reload page not fully reload
+
+
+ -virtual dom
+    -react creates copy of actual/real dom
+    -when data changes reactupdates virtual dom
+    -update only changed part in real dom
+    -high performance (instant result)
+
+-
+activity-
+  -diff btwn react and angular
+  -diff btwn package.json
+  -<>.....</>
+  
+tool installation-
+    npm,node
+
+vite -
+   -fast build tool
+   -npm:install dependencies
+   -npm run dev:start server
+
+
+imp files
+-index.html:entry file for 
+-main.jsx:entry point of react app 
+-
+
+what is jsx:
+-javascript+html
+-it allows us to write the html code in js code
+-const element=<h1>Welcome to React..!</h1>
+  rules:
+ -must return single parennts
+ -use {} for js
+
+-components
+  -it is heart of react
+  -two types of component:
+    1.functional com
+    2
+-a functiona can return only once after the first return second line never executed
+ 

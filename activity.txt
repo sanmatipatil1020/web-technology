@@ -1,0 +1,195 @@
+Express Basic
+1. Difference between package.json and package-lock.json
+package.json	                     package-lock.json
+Contains project information	 Contains exact version of installed packages
+Manually created/updated	     Automatically generated
+Stores dependency names	           Stores dependency tree and versions
+Used for project setup	           Used for consistent installation
+2. Difference between dependencies and devDependencies
+dependencies	                    devDependencies
+Needed to run application	     Needed only during development
+Installed in production	            Not required in production
+Example: express	                  Example: nodemon
+
+3. Route Creation in Express
+const express = require('express');
+
+const app = express();
+
+app.get('/', (req, res) => {
+  res.send("Home Page");
+});
+
+app.get('/about', (req, res) => {
+  res.send("About Page");
+});
+
+app.listen(3000);
+
+4. Types of HTTP Methods
+Method	Use
+GET	Fetch data
+POST	Send/Create data
+PUT	Update data
+DELETE	Delete data
+
+Example:
+
+app.get('/users')
+app.post('/users')
+app.put('/users')
+app.delete('/users')
+
+
+Middleware
+1. Why We Use Middleware?
+
+Middleware is used to:
+
+-Check requests
+-Modify request/response
+-Authentication
+-Logging
+Error handling
+2. Types of Middleware
+-Application Middleware
+-Router Middleware
+-Error Middleware
+-Built-in Middleware
+-Third-party Middleware
+3. Benefits of Middleware
+-Code reusability
+-Security
+-Easy request handling
+-Logging
+Authentication support
+4. Real Company Use of Middleware
+
+Companies use middleware for:
+
+-User authentication
+-API security
+-Request logging
+-Error handling
+-Data validation
+
+Example:
+
+-JWT Authentication
+-Morgan logger
+
+
+Query Parameters
+1. What are Query Parameters?
+
+Query parameters send data through URL.
+
+Example:
+
+http://localhost:3000/user?name=Sanmati
+
+
+
+name=Sanmati
+
+is query parameter.
+
+2. Detailed Study of Query Parameters
+Used after ?
+Multiple parameters separated by &
+Accessed using:
+req.query
+
+Example:
+
+app.get('/search', (req, res) => {
+
+  const name = req.query.name;
+
+  res.send(name);
+});
+3. Examples of Query Parameters
+
+Example 1:
+
+/products?id=101
+
+Example 2:
+
+/search?name=laptop
+
+Example 3:
+
+/users?age=20
+
+Example 4:
+
+/books?author=abc&price=500
+4. Real Time Uses of Query Parameters
+
+Used for:
+
+Searching
+Filtering
+Pagination
+Sorting
+
+Example:
+
+Amazon product filtering
+Google search
+
+
+Template Engine
+1. Implement EJS
+
+Install EJS:
+
+npm install ejs
+
+Server setup:
+
+app.set('view engine', 'ejs');
+
+app.get('/', (req, res) => {
+  res.render('home');
+});
+
+Create:
+
+views/home.ejs
+2. What are Static Files?
+
+Files that do not change frequently.
+
+Examples:
+
+CSS
+Images
+JavaScript files
+
+Setup:
+
+app.use(express.static('public'));
+3. What is Express Router?
+
+Express Router is used to separate routes into different files.
+
+Example:
+
+const router = express.Router();
+
+router.get('/', (req, res) => {
+  res.send("Router Page");
+});
+
+module.exports = router;
+4. Complete Express Workflow
+-Client sends request
+-Request reaches server
+-Middleware executes
+-Route handles request
+-Database interaction (optional)
+-Response sent to client
+
+Flow:Client → Server → Middleware → Route → Response

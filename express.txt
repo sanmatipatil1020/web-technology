@@ -1,0 +1,12 @@
+-Express:express is minimal and flexible web application framework used for backend.
+-that simplifies the development of web servers and API's
+-node js-is not useful for large application so we use express
+
+express features: routing ,middleware support,request and response handling ,rest api creation,template rendering
+-.env-port number is saved here
+-package.json:it is configuration.this file is created when npm init 
+-
+npm-node package manager
+
+****middle ware****
+-middle ware functions are function are executes during the lifecycle of request before sending the final response  they have acess to request ,response and next

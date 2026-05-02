@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Form</title>
+</head>
+
+<body>
+
+<h3>Student Form</h3>
+
+<form onsubmit="return validate()">
+    Name: <input type="text" id="name"><br><br>
+    DOB: <input type="date" id="dob"><br><br>
+    PRN: <input type="text" id="prn"><br><br>
+    Branch: <input type="text" id="branch"><br><br>
+    CGPA: <input type="number" id="cgpa" step="0.01"><br><br>
+
+    <input type="submit" value="Submit">
+</form>
+
+<!-- Script moved to bottom -->
+<script>
+function validate() {
+    var name = document.getElementById("name").value;
+    var dob = document.getElementById("dob").value;
+    var prn = document.getElementById("prn").value;
+    var branch = document.getElementById("branch").value;
+    var cgpa = document.getElementById("cgpa").value;
+
+    // Check empty fields
+    if (name == "" || dob == "" || prn == "" || branch == "" || cgpa == "") {
+        alert("Enter all required fields");
+        return false;
+    }
+
+    // Convert CGPA to number
+    cgpa = parseFloat(cgpa);
+
+    // Check CGPA range
+    if (cgpa < 1.0 || cgpa > 10.0) {
+        alert("CGPA must be between 1.00 and 10.0");
+        return false;
+    }
+
+    alert("Form Submitted Successfully!");
+    return true;
+}
+</script>
+
+</body>
+</html>
